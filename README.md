@@ -85,10 +85,11 @@ lspci -D -nn | grep 1dbe                       # find the address of the drive
 ADDR=0000:08:00.0                              # put yours here
 sudo systemctl mask --runtime --now udisks2    # it would send commands of its own. The next restart undoes this
 sudo systemctl stop smartd                     # only if you have it
+systemd-inhibit --what=sleep:idle sleep infinity &   # keeps the computer awake
 python3 ig5236.py check $ADDR                  # no root needed, sends nothing
 ```
 
-`check` must show `ROM mode`, `in use: no` and `IOMMU: isolated`. Keep the computer from going to sleep during all steps.
+`check` must show `ROM mode`, `in use: no` and `IOMMU: isolated`. The computer must not go to sleep or be switched off while a step is running.
 
 ### 3. Diagnose
 

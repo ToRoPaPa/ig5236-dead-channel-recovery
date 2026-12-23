@@ -27,9 +27,9 @@ Addresses are run-time addresses. The code is Thumb-2. `build.py` lists every ch
 ## How the controller starts
 
 ```
-mask ROM  ->  boot header (4 KiB, "INNOGRIT")  ->  loader (20 KiB)  ->  runtime (61 sections for 4 CPUs) + settings page ("CONF")
-   |                    |                             |
-   +--------------------+-----------------------------+---- any problem ---->  ROM mode: SSD-5236 / MN-5236 / 2.0.0.3 / 2 GB / PCI ID 1dbe:5636
+mask ROM -> boot header (4 KiB) -> loader (20 KiB) -> runtime (61 sections, 4 CPUs) + settings page
+   |               |                    |
+   +---------------+--------------------+-- any problem --> ROM mode (MN-5236, 2 GB, 1dbe:5636)
 ```
 
 - The ROM scans chip enables 0–7 (outer loop) and channels 0–7 (inner loop). It searches the first die that answers thoroughly for a boot header and looks only at row 0 of the others.
