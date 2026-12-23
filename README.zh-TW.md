@@ -152,6 +152,7 @@ sudo python3 ig5236.py flash $ADDR auto
 
 - **如果有一天又變成 `MN-5236`、2 GB：不要初始化，也不要格式化。** 那是韌體當機後的自救機制，資料很可能還在。先完全斷電，再看一次。
 - **不要用原廠工具更新韌體，也不要再載入未修改的 8 通道 programmer。** 刷成 4 通道之後，8 通道的程式試了 4 次，4 次都卡死。
+- Linux 可能會記錄 `VPD access failed. This is likely a firmware bug on this device. Contact the card vendor for a firmware update`。在這顆 SSD 上沒有造成任何影響，不用理會，更不要照著建議去更新韌體。
 - 每次刷寫後，SMART 計數都會歸零，不代表實際的磨耗程度。
 - 韌體的過熱警告設在 140/150 °C，所以它很可能不會自己降溫保護。請裝上散熱片。
 

@@ -169,6 +169,7 @@ a real self-start while still being able to go back. It worked, and so did the r
 - **udisks** asks every drive for its SMART data every 10 minutes. While the programmer writes to the NAND it answers nothing, and a second admin command that waits for 60 s makes the kernel reset the controller. Stop udisks and smartd.
 - Send commands one at a time and never repeat one automatically.
 - An IOMMU group of its own with translation switched on keeps the controller out of the computer's memory.
+- The drive announces PCI vital product data (VPD) but does not answer when it is read. The kernel then logs a warning that recommends a firmware update. Harmless as far as I can see. [drive]
 - A restart of the computer keeps the slot powered. Whatever runs on the controller goes on running.
 - Trimmed blocks read back as `0xff`, not zero, and the drive does not announce it. Test programs may take that for damage.
 - The kernel goes on showing the old name after a programmer was started, because it does not read Identify again. Ask the drive yourself.

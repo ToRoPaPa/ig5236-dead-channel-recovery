@@ -159,6 +159,8 @@ if the flash gets worse.
 
 - **If it ever shows up as `MN-5236` with 2 GB again: don't initialise it, don't format it.** That is the safety net after a firmware crash, and your data is probably still there. Power off, look again.
 - **Never update its firmware with the vendor's tool, and never load an unmodified 8-channel programmer again.** After the 4-channel flash, 8-channel programs hung in 4 of 4 attempts.
+- Linux may log `VPD access failed. This is likely a firmware bug on this device. Contact the card vendor for a firmware update`. It had no effect here.
+  Ignore it, and above all don't follow the advice.
 - SMART counters start from zero with every flash and say nothing about the real wear.
 - The firmware's temperature warnings are set to 140/150 °C, so it probably does not protect itself from heat. Use the heat sink.
 
