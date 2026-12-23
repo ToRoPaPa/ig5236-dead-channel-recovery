@@ -1,0 +1,10 @@
+# vendor firmware and everything made from it must not be published
+*.fw
+*.bin
+*.rar
+*.zip
+*.exe
+images/
+vendor/
+__pycache__/
+*.log
